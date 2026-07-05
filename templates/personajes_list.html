@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de personajes{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Personajes de A.N.R.E.</h1>
+    <a href="{{ url_for('crear_personaje') }}" class="btn-primary">Nuevo personaje</a>
+</div>
+
+<form method="GET" action="{{ url_for('listar_personajes') }}" class="filters-section">
+    <div class="search-row">
+        <input type="text" name="q" class="search-bar" placeholder="🔍 Buscar por nombre clave, alias u ocupación..." value="{{ busqueda }}">
+        <button type="submit" class="btn-primary">Filtrar</button>
+        <a href="{{ url_for('listar_personajes') }}" class="btn-secondary">Limpiar</a>
+    </div>
+
+    <div class="filters-row">
+        <select name="division" class="filter-select">
+            <option value="">Todas las Divisiones</option>
+            <option value="Umbras" {% if division == 'Umbras' %}selected{% endif %}>Umbras</option>
+            <option value="Inteligencia Estratégica" {% if division == 'Inteligencia Estratégica' %}selected{% endif %}>Inteligencia Estratégica</option>
+            <option value="Bio-Cyber" {% if division == 'Bio-Cyber' %}selected{% endif %}>Bio-Cyber</option>
+            <option value="Logística" {% if division == 'Logística' %}selected{% endif %}>Logística</option>
+            <option value="Comando Central" {% if division == 'Comando Central' %}selected{% endif %}>Comando Central</option>
+        </select>
+
+        <select name="estado" class="filter-select">
+            <option value="">Todos los Estados</option>
+            <option value="Activo" {% if estado == 'Activo' %}selected{% endif %}>Activo</option>
+            <option value="Inactivo" {% if estado == 'Inactivo' %}selected{% endif %}>Inactivo</option>
+            <option value="Retirado" {% if estado == 'Retirado' %}selected{% endif %}>Retirado</option>
+            <option value="Caído" {% if estado == 'Caído' %}selected{% endif %}>Caído</option>
+            <option value="Desaparecido" {% if estado == 'Desaparecido' %}selected{% endif %}>Desaparecido</option>
+        </select>
+
+        <!-- Dropdown de países personalizado -->
+        <div class="country-dropdown" id="countryDropdown">
+            <button type="button" class="country-dropdown-toggle filter-select">
+                <span id="countryDropdownLabel">
+                    {% if pais %}{{ pais }}{% else %}Todos los Países{% endif %}
+                </span>
+                <span class="country-dropdown-arrow">▼</span>
+            </button>
+
+            <div class="country-dropdown-menu">
+                <div class="country-dropdown-item" data-value="">
+                    Todos los Países
+                </div>
+                {% for p in paises %}
+                <div class="country-dropdown-item" data-value="{{ p }}">
+                    {{ p }}
+                </div>
+                {% endfor %}
+            </div>
+
+            <input type="hidden" name="pais" id="countryDropdownInput" value="{{ pais or '' }}">
+        </div>
+    </div>
+</form>
+
+{% if personajes %}
+<div class="cards-grid" id="cardsContainer">
+    {% for personaje in personajes %}
+    <div class="card-personaje" 
+        data-busqueda="{{ personaje['nombre_clave'] }} {{ personaje['alias_operativo'] }} {{ personaje['ocupacion'] }} {{ personaje['division'] }}" 
+        data-pais="{{ personaje['pais_origen'] or 'Desconocido' }}">
+
+        <h2>{{ personaje['nombre_clave'] }}</h2>
+        <p><strong>Alias:</strong> {{ personaje['alias_operativo'] or 'Sin alias' }}</p>
+        <p><strong>Ocupación:</strong> {{ personaje['ocupacion'] }}</p>
+        <p><strong>División:</strong> {{ personaje['division'] }}</p>
+        <p><strong>País:</strong> {{ personaje['pais_origen'] or 'Desconocido' }}</p>
+        <p><strong>Estado:</strong> {{ personaje['estado'] }}</p>
+
+        <div class="card-actions">
+            <a href="{{ url_for('ver_personaje', personaje_id=personaje['id']) }}">Ver</a>
+            <a href="{{ url_for('editar_personaje', personaje_id=personaje['id']) }}">Editar</a>
+            <form action="{{ url_for('eliminar_personaje', personaje_id=personaje['id']) }}" method="POST" style="display:inline;">
+                <button type="submit" onclick="return confirm('¿Seguro que quieres eliminar este personaje?')">Eliminar</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if total_paginas > 1 %}
+<div class="pagination">
+    {% if pagina > 1 %}
+        <a href="{{ url_for('listar_personajes', q=busqueda, division=division, estado=estado, pais=pais, pagina=pagina-1) }}" class="btn-secondary">⬅ Anterior</a>
+    {% endif %}
+
+    <span class="page-indicator">Página {{ pagina }} de {{ total_paginas }}</span>
+
+    {% if pagina < total_paginas %}
+        <a href="{{ url_for('listar_personajes', q=busqueda, division=division, estado=estado, pais=pais, pagina=pagina+1) }}" class="btn-secondary">Siguiente ➡</a>
+    {% endif %}
+</div>
+{% endif %}
+{% else %}
+<p>No hay personajes registrados todavía.</p>
+{% endif %}
+
+<script src="{{ url_for('static', filename='js/country-dropdown.js') }}"></script>
+{% endblock %}

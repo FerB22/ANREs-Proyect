@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<div class="detail-container">
+    <div class="detail-header">
+        <h1>A.N.R.E. Project</h1>
+        <p class="subtitle">Sistema interno de gestión de personajes clasificados.</p>
+    </div>
+
+    <section class="full-width">
+        <h2>Bienvenido</h2>
+        <p>
+            Esta aplicación te permite crear, consultar, editar y eliminar fichas de personaje
+            para tu universo A.N.R.E., manteniendo una estructura ordenada y escalable.
+        </p>
+        <p>
+            Cada expediente puede incluir identidad dual, alias operativo, pasado urente,
+            perfil psicológico, intervención tecnológica y relaciones internas.
+        </p>
+    </section>
+
+    <div class="detail-actions">
+        <a href="{{ url_for('listar_personajes') }}" class="btn-primary">Ver personajes</a>
+        <a href="{{ url_for('crear_personaje') }}" class="btn-secondary">Nuevo personaje</a>
+    </div>
+
+    <section class="full-width">
+        <h2>Acceso rápido</h2>
+        <ul>
+            <li>Consulta la lista completa de personajes.</li>
+            <li>Agrega nuevas fichas con la plantilla del universo.</li>
+            <li>Edita expedientes existentes cuando cambie la información.</li>
+            <li>Elimina registros que ya no quieras conservar.</li>
+        </ul>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% if personaje %}Editar personaje{% else %}Nuevo personaje{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>
+        {% if personaje %}
+            Editar personaje
+        {% else %}
+            Crear personaje
+        {% endif %}
+    </h1>
+
+    <form method="POST">
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="nombre_clave">Nombre clave</label>
+                <input type="text" id="nombre_clave" name="nombre_clave"
+                       value="{{ personaje['nombre_clave'] if personaje else '' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="alias_operativo">Alias operativo</label>
+                <input type="text" id="alias_operativo" name="alias_operativo"
+                       value="{{ personaje['alias_operativo'] if personaje else '' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="nombre_civil">Nombre civil</label>
+                <input type="text" id="nombre_civil" name="nombre_civil"
+                       value="{{ personaje['nombre_civil'] if personaje else '' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="ocupacion">Ocupación</label>
+                <input type="text" id="ocupacion" name="ocupacion"
+                       value="{{ personaje['ocupacion'] if personaje else '' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="division">División</label>
+                <input type="text" id="division" name="division"
+                       value="{{ personaje['division'] if personaje else '' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="pais_origen">País de origen</label>
+                <input type="text" id="pais_origen" name="pais_origen"
+                       value="{{ personaje['pais_origen'] if personaje else '' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="idioma">Idioma</label>
+                <input type="text" id="idioma" name="idioma"
+                       value="{{ personaje['idioma'] if personaje else '' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="estado">Estado</label>
+                <select id="estado" name="estado">
+                    <option value="Activo" {% if personaje and personaje['estado'] == 'Activo' %}selected{% endif %}>Activo</option>
+                    <option value="Inactivo" {% if personaje and personaje['estado'] == 'Inactivo' %}selected{% endif %}>Inactivo</option>
+                    <option value="Retirado" {% if personaje and personaje['estado'] == 'Retirado' %}selected{% endif %}>Retirado</option>
+                    <option value="Caído" {% if personaje and personaje['estado'] == 'Caído' %}selected{% endif %}>Caído</option>
+                    <option value="Desaparecido" {% if personaje and personaje['estado'] == 'Desaparecido' %}selected{% endif %}>Desaparecido</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="descripcion_breve">Descripción breve</label>
+                <textarea id="descripcion_breve" name="descripcion_breve" rows="3">{{ personaje['descripcion_breve'] if personaje else '' }}</textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="rasgos_personalidad">Rasgos de personalidad</label>
+                <textarea id="rasgos_personalidad" name="rasgos_personalidad" rows="4">{{ personaje['rasgos_personalidad'] if personaje else '' }}</textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="historia_resumida">Historia resumida</label>
+                <textarea id="historia_resumida" name="historia_resumida" rows="5">{{ personaje['historia_resumida'] if personaje else '' }}</textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="pasado_urente">Pasado urente</label>
+                <textarea id="pasado_urente" name="pasado_urente" rows="5">{{ personaje['pasado_urente'] if personaje else '' }}</textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="perfil_resiliencia">Perfil de resiliencia</label>
+                <textarea id="perfil_resiliencia" name="perfil_resiliencia" rows="4">{{ personaje['perfil_resiliencia'] if personaje else '' }}</textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="intervencion_tecnologica">Intervención tecnológica</label>
+                <textarea id="intervencion_tecnologica" name="intervencion_tecnologica" rows="4">{{ personaje['intervencion_tecnologica'] if personaje else '' }}</textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="relacion_director">Relación con El Director</label>
+                <textarea id="relacion_director" name="relacion_director" rows="3">{{ personaje['relacion_director'] if personaje else '' }}</textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="relacion_reva">Relación con Reva</label>
+                <textarea id="relacion_reva" name="relacion_reva" rows="3">{{ personaje['relacion_reva'] if personaje else '' }}</textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="rol_tactico">Rol táctico especializado</label>
+                <textarea id="rol_tactico" name="rol_tactico" rows="3">{{ personaje['rol_tactico'] if personaje else '' }}</textarea>
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <button type="submit">
+                {% if personaje %}Actualizar{% else %}Guardar{% endif %}
+            </button>
+            <a href="{{ url_for('listar_personajes') }}">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

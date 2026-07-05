@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Detalle del personaje{% endblock %}
+
+{% block content %}
+<div class="detail-container">
+    <div class="detail-header">
+        <h1>{{ personaje['nombre_clave'] }}</h1>
+        <p class="subtitle">
+            {{ personaje['alias_operativo'] or 'Sin alias' }} | {{ personaje['ocupacion'] }}
+        </p>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{{ url_for('editar_personaje', personaje_id=personaje['id']) }}" class="btn-primary">Editar</a>
+        <a href="{{ url_for('listar_personajes') }}" class="btn-secondary">Volver</a>
+    </div>
+
+    <div class="detail-grid">
+        <section>
+            <h2>Identidad</h2>
+            <p><strong>Nombre civil:</strong> {{ personaje['nombre_civil'] or 'Clasificado' }}</p>
+            <p><strong>País de origen:</strong> {{ personaje['pais_origen'] or 'No registrado' }}</p>
+            <p><strong>Idioma:</strong> {{ personaje['idioma'] or 'No registrado' }}</p>
+            <p><strong>Estado:</strong> {{ personaje['estado'] }}</p>
+        </section>
+
+        <section>
+            <h2>Perfil operativo</h2>
+            <p><strong>División:</strong> {{ personaje['division'] }}</p>
+            <p><strong>Rol táctico:</strong> {{ personaje['rol_tactico'] or 'No definido' }}</p>
+            <p><strong>Relación con El Director:</strong> {{ personaje['relacion_director'] or 'No registrada' }}</p>
+            <p><strong>Relación con Reva:</strong> {{ personaje['relacion_reva'] or 'No registrada' }}</p>
+        </section>
+
+        <section class="full-width">
+            <h2>Descripción breve</h2>
+            <p>{{ personaje['descripcion_breve'] or 'Sin descripción.' }}</p>
+        </section>
+
+        <section class="full-width">
+            <h2>Rasgos de personalidad</h2>
+            <p>{{ personaje['rasgos_personalidad'] or 'Sin rasgos registrados.' }}</p>
+        </section>
+
+        <section class="full-width">
+            <h2>Historia resumida</h2>
+            <p>{{ personaje['historia_resumida'] or 'Sin historia registrada.' }}</p>
+        </section>
+
+        <section class="full-width">
+            <h2>Pasado urente</h2>
+            <p>{{ personaje['pasado_urente'] or 'No documentado.' }}</p>
+        </section>
+
+        <section class="full-width">
+            <h2>Perfil de resiliencia</h2>
+            <p>{{ personaje['perfil_resiliencia'] or 'No documentado.' }}</p>
+        </section>
+
+        <section class="full-width">
+            <h2>Intervención tecnológica</h2>
+            <p>{{ personaje['intervencion_tecnologica'] or 'Sin intervención registrada.' }}</p>
+        </section>
+    </div>
+</div>
+{% endblock %}
