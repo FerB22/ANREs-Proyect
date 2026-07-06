@@ -12,8 +12,8 @@ ALIAS_BASE = [
 ]
 
 ESTADOS = [
-    "Activo", "Activo", "Activo", "Activo",
-    "Inactivo", "Retirado", "Caído", "Desaparecido"
+    "Disponible", "Disponible", "Disponible", "Disponible", "Disponible",
+    "Desplegado", "En Recuperación", "Inactivo", "Retirado"
 ]
 
 # --- PASADO URGENTE: contexto + consecuencia ---
@@ -198,6 +198,21 @@ def completar_personaje(personaje):
     relacion_director = generar_relacion_director()
     relacion_reva = generar_relacion_reva()
 
+    # --- NUEVA LÓGICA DE TIEMPO Y RECUPERACIÓN ---
+    mes_alta = None
+    ano_alta = None
+    
+    # Si el azar decidió que están fuera de la base, les damos un tiempo de retorno
+    if estado in ["En Recuperación", "Desplegado"]:
+        mes_alta = random.randint(1, 12)
+        ano_alta = random.choice([2040, 2041]) # Asumiendo 2040 como tu año actual
+        
+    # Conservamos el año de nacimiento (o le damos uno aleatorio si estaba vacío)
+    ano_nacimiento = personaje["ano_nacimiento"] if personaje["ano_nacimiento"] else random.randint(1985, 2015)
+    
+    # Conservamos el estado psicológico
+    estado_psico = personaje["estado_psicologico"] if personaje["estado_psicologico"] else "Estable"
+
     datos_actualizados = (
         personaje["nombre_clave"],
         alias_operativo,
@@ -215,7 +230,11 @@ def completar_personaje(personaje):
         relacion_director,
         relacion_reva,
         personaje["rol_tactico"],
-        estado
+        ano_nacimiento,         # NUEVO
+        mes_alta,               # NUEVO
+        ano_alta,               # NUEVO
+        estado_psico,           # NUEVO
+        estado                  # ACTUALIZADO
     )
 
     return datos_actualizados

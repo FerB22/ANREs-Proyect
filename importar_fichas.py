@@ -31,10 +31,13 @@ def procesar_archivo(ruta_completa):
     pais = frontmatter.get("pais", "Desconocido")
     idioma = frontmatter.get("idioma", "Desconocido")
 
+    # Extraemos el año de nacimiento del YAML, o le damos el año 2000 por defecto
+    ano_nacimiento = frontmatter.get("ano_nacimiento", 2000)
+
     datos_personaje = (
         nombre,                          # nombre_clave
         "",                               # alias_operativo
-        nombre,                           # nombre_civil (por defecto igual al nombre)
+        nombre,                           # nombre_civil
         ocupacion,                        # ocupacion
         division,                         # division
         pais,                             # pais_origen
@@ -48,7 +51,11 @@ def procesar_archivo(ruta_completa):
         "Sin registrar.",                 # relacion_director
         "Sin registrar.",                 # relacion_reva
         ocupacion,                        # rol_tactico
-        "Activo"                          # estado
+        ano_nacimiento,                   # ano_nacimiento (NUEVO)
+        None,                             # mes_alta (NUEVO)
+        None,                             # ano_alta (NUEVO)
+        "Estable",                        # estado_psicologico (NUEVO)
+        "Disponible"                      # estado (NUEVO ESTADO POR DEFECTO)
     )
 
     return datos_personaje

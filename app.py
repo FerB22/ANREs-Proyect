@@ -1,7 +1,9 @@
 from flask import Flask, render_template, request, redirect, url_for, flash
 from models import Personaje
+from models import Database
 import os
 import math
+import random
 from dotenv import load_dotenv
 
 # Esto busca el archivo .env y carga sus variables en el sistema
@@ -31,6 +33,21 @@ PAISES_ANRE = sorted([
 @app.before_request
 def preparar_base_datos():
     Personaje.crear_tabla()
+
+# Esto comparte el tiempo del universo automáticamente con TODOS los HTMLs
+@app.context_processor
+def inyectar_tiempo_universo():
+    try:
+        ano, mes = Personaje.obtener_tiempo_universo()
+        meses_texto = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+                       "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
+        return {
+            "ano_actual": ano,
+            "mes_actual": mes,
+            "mes_texto_actual": meses_texto[mes - 1]
+        }
+    except Exception:
+        return {"ano_actual": 2040, "mes_actual": 1, "mes_texto_actual": "Enero"}
 
 @app.route("/")
 def index():
@@ -83,7 +100,11 @@ def crear_personaje():
             request.form.get("relacion_director", ""),
             request.form.get("relacion_reva", ""),
             request.form.get("rol_tactico", ""),
-            request.form.get("estado", "Activo")
+            request.form.get("ano_nacimiento", 2000),
+            request.form.get("mes_alta", None),
+            request.form.get("ano_alta", None),
+            request.form.get("estado_psicologico", "Estable"),
+            request.form.get("estado", "Disponible")
         )
 
         Personaje.crear(datos)
@@ -128,7 +149,11 @@ def editar_personaje(personaje_id):
             request.form.get("relacion_director", ""),
             request.form.get("relacion_reva", ""),
             request.form.get("rol_tactico", ""),
-            request.form.get("estado", "Activo")
+            request.form.get("ano_nacimiento", 2000),
+            request.form.get("mes_alta", None),
+            request.form.get("ano_alta", None),
+            request.form.get("estado_psicologico", "Estable"),
+            request.form.get("estado", "Disponible")
         )
 
         Personaje.actualizar(personaje_id, datos)
@@ -136,6 +161,53 @@ def editar_personaje(personaje_id):
         return redirect(url_for("ver_personaje", personaje_id=personaje_id))
 
     return render_template("personajes_form.html", personaje=personaje)
+
+@app.route("/universo/avanzar", methods=["POST"])
+def avanzar_tiempo_universo():
+    ano, mes, reportes = Personaje.avanzar_calendario_universo()
+
+    flash(f"El tiempo ha avanzado. Nueva fecha: {mes}/{ano}.", "success")
+    for reporte in reportes:
+        flash(reporte, "info")
+
+    return redirect(request.referrer or url_for("index"))
+
+@app.route('/generar_equipo')
+def generar_equipo():
+    from models import Database
+    
+    conn = Database.get_connection()
+    # Añadimos 'WHERE estado = "Activo"' para filtrar desde la base de datos
+    # En app.py
+    agentes_db = conn.execute(
+        "SELECT id, nombre_clave, alias_operativo, ocupacion, division, pais_origen, estado, rol_tactico "
+        "FROM personajes WHERE estado = 'Disponible'"
+    ).fetchall()
+    conn.close()
+    
+    cantidad_disponible = len(agentes_db)
+    
+    # Ajustamos el mensaje por si no hay agentes disponibles que cumplan la condición
+    if cantidad_disponible == 0:
+        flash("No hay personajes activos registrados en la base de datos de A.N.R.E.", "warning")
+        return render_template('equipo_generado.html', equipo=[])
+    
+    cantidad_a_desplegar = min(5, cantidad_disponible)
+    seleccionados = random.sample(agentes_db, cantidad_a_desplegar)
+    
+    equipo = []
+    for agente in seleccionados:
+        equipo.append({
+            "id": agente["id"],
+            "nombre_clave": agente["nombre_clave"],
+            "alias_operativo": agente["alias_operativo"],
+            "ocupacion": agente["ocupacion"],
+            "division": agente["division"],
+            "pais_origen": agente["pais_origen"],
+            "estado": agente["estado"]
+        })
+        
+    return render_template('equipo_generado.html', equipo=equipo)
 
 @app.route("/personajes/<int:personaje_id>/eliminar", methods=["POST"])
 def eliminar_personaje(personaje_id):
