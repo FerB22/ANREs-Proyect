@@ -16,6 +16,13 @@
                 <a href="{{ url_for('index') }}">Inicio</a>
                 <a href="{{ url_for('listar_personajes') }}">Personajes</a>
                 <a href="{{ url_for('crear_personaje') }}">Nuevo personaje</a>
+                <a href="{{ url_for('generar_equipo') }}" class="btn-secondary">Generar Equipo</a>
+
+                <form action="{{ url_for('avanzar_tiempo_universo') }}" method="POST" style="display: inline-block; margin: 0;">
+                    <button type="submit" class="btn-primary" style="cursor: pointer; display: flex; align-items: center; gap: 5px;">
+                        ⏳ Avanzar 1 Mes ({{ mes_texto_actual }} {{ ano_actual }})
+                    </button>
+                </form>
             </nav>
         </div>
     </header>

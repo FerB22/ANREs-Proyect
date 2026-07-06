@@ -20,9 +20,23 @@
         <section>
             <h2>Identidad</h2>
             <p><strong>Nombre civil:</strong> {{ personaje['nombre_civil'] or 'Clasificado' }}</p>
+            
+            <p><strong>Edad:</strong> 
+                {% if personaje['ano_nacimiento'] %}
+                    {{ ano_actual - personaje['ano_nacimiento'] }} años (Nacido en {{ personaje['ano_nacimiento'] }})
+                {% else %}
+                    Desconocida
+                {% endif %}
+            </p>
+            
             <p><strong>País de origen:</strong> {{ personaje['pais_origen'] or 'No registrado' }}</p>
             <p><strong>Idioma:</strong> {{ personaje['idioma'] or 'No registrado' }}</p>
-            <p><strong>Estado:</strong> {{ personaje['estado'] }}</p>
+            
+            <p><strong>Estado:</strong> {{ personaje['estado'] }}
+                {% if personaje['estado'] == 'En Recuperación' and personaje['fecha_alta'] %}
+                    <br><em>(Alta prevista para: {{ personaje['fecha_alta'] }})</em>
+                {% endif %}
+            </p>
         </section>
 
         <section>

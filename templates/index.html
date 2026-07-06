@@ -9,6 +9,17 @@
         <p class="subtitle">Sistema interno de gestión de personajes clasificados.</p>
     </div>
 
+    <div class="reloj-universo-panel" style="background: #1a1a24; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #34344a;">
+        <h3 style="color: #a3a3c2; margin-top: 0;">⏱️ Reloj de Control Temporal - A.N.R.E.</h3>
+        <p style="font-size: 1.2rem;">Fecha Actual de la Simulación: <strong>{{ mes_texto_actual }} de {{ ano_actual }}</strong></p>
+
+        <form action="{{ url_for('avanzar_tiempo_universo') }}" method="POST">
+            <button type="submit" class="btn-primary" style="background: #4d4dff; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold;">
+                ⏩ Avanzar 1 Mes en el Universo
+            </button>
+        </form>
+    </div>
+
     <section class="full-width">
         <h2>Bienvenido</h2>
         <p>

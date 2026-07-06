@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Escuadrón Generado{% endblock %}
+
+{% block content %}
+<div class="equipo-container">
+    <h2>Escuadrón A.N.R.E.</h2>
+    <p class="subtitle">El Director ha autorizado la siguiente formación para la misión:</p>
+
+    <div class="cards-grid">
+        {% for miembro in equipo %}
+        <div class="card-personaje">
+            <h2>{{ miembro['nombre_clave'] }}</h2>
+            <p><strong>Alias:</strong> {{ miembro['alias_operativo'] or 'Sin alias' }}</p>
+            <p><strong>Ocupación:</strong> {{ miembro['ocupacion'] }}</p>
+            <p><strong>División:</strong> {{ miembro['division'] }}</p>
+            <p><strong>País:</strong> {{ miembro['pais_origen'] or 'Desconocido' }}</p>
+            <p><strong>Estado:</strong> {{ miembro['estado'] }}</p>
+
+            <div class="card-actions">
+                <a href="{{ url_for('ver_personaje', personaje_id=miembro['id']) }}">Ver</a>
+                <a href="{{ url_for('editar_personaje', personaje_id=miembro['id']) }}">Editar</a>
+                <form action="{{ url_for('eliminar_personaje', personaje_id=miembro['id']) }}" method="POST" style="display:inline;">
+                    <button type="submit" onclick="return confirm('¿Seguro que quieres eliminar este personaje?')">Eliminar</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

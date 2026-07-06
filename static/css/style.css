@@ -480,3 +480,90 @@ textarea {
 .country-dropdown.open .country-dropdown-menu {
     display: block;
 }
+
+/* =========================================
+   ESTILOS PARA LA GENERACIÓN DE ESCUADRÓN
+   ========================================= */
+
+.equipo-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+    text-align: center;
+}
+
+.equipo-container h2 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+}
+
+.subtitle {
+    color: #a0a0a0;
+    margin-bottom: 2.5rem;
+    font-size: 1.1rem;
+}
+
+/* Cuadrícula para las tarjetas */
+.grid-equipo {
+    display: grid;
+    /* Esto crea columnas automáticas. Ajusta el 250px si las quieres más anchas/estrechas */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    justify-content: center;
+}
+
+/* Diseño de la tarjeta militar */
+.card-umbra {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: left;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-umbra:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    border-color: #555;
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: #ffffff;
+    border-bottom: 1px solid #333;
+    padding-bottom: 0.8rem;
+    margin-bottom: 0.8rem;
+}
+
+.especialidad {
+    color: #cccccc;
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* Botón de acción central */
+.action-container {
+    margin-top: 2rem;
+}
+
+.btn-generar {
+    display: inline-block;
+    background-color: #2a2a2a;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-generar:hover {
+    background-color: #3a3a3a;
+    border-color: #666;
+}

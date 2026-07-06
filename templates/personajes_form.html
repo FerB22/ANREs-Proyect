@@ -60,14 +60,26 @@
             </div>
 
             <div class="form-group">
-                <label for="estado">Estado</label>
+                <label for="estado">Estado Operativo</label>
                 <select id="estado" name="estado">
-                    <option value="Activo" {% if personaje and personaje['estado'] == 'Activo' %}selected{% endif %}>Activo</option>
-                    <option value="Inactivo" {% if personaje and personaje['estado'] == 'Inactivo' %}selected{% endif %}>Inactivo</option>
-                    <option value="Retirado" {% if personaje and personaje['estado'] == 'Retirado' %}selected{% endif %}>Retirado</option>
-                    <option value="Caído" {% if personaje and personaje['estado'] == 'Caído' %}selected{% endif %}>Caído</option>
-                    <option value="Desaparecido" {% if personaje and personaje['estado'] == 'Desaparecido' %}selected{% endif %}>Desaparecido</option>
+                    <option value="Disponible" {% if personaje and personaje['estado'] == 'Disponible' %}selected{% endif %}>Disponible (En base)</option>
+                    <option value="Desplegado" {% if personaje and personaje['estado'] == 'Desplegado' %}selected{% endif %}>Desplegado / En Misión</option>
+                    <option value="En Recuperación" {% if personaje and personaje['estado'] == 'En Recuperación' %}selected{% endif %}>En Recuperación</option>
+                    <option value="Inactivo" {% if personaje and personaje['estado'] == 'Inactivo' %}selected{% endif %}>Inactivo (Suspensión)</option>
+                    <option value="Retirado" {% if personaje and personaje['estado'] == 'Retirado' %}selected{% endif %}>Retirado / K.I.A.</option>
                 </select>
+            </div>
+
+            <div class="form-group">
+                <label for="ano_nacimiento">Año de nacimiento</label>
+                <input type="number" id="ano_nacimiento" name="ano_nacimiento"
+                       value="{{ personaje['ano_nacimiento'] if personaje else '2000' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="fecha_alta">Fecha de Alta (Si está en recuperación)</label>
+                <input type="text" id="fecha_alta" name="fecha_alta" placeholder="Ej: Semana 15, o 2026-10-12"
+                       value="{{ personaje['fecha_alta'] if personaje else '' }}">
             </div>
 
             <div class="form-group full-width">
