@@ -1,1 +1,12 @@
-.env
+# Entorno virtual de Python
+.venv/
+venv/
+
+# Archivos de Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Archivos temporales de editor
+.vscode/
+.idea/
