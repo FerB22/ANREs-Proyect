@@ -18,6 +18,7 @@ class Personaje:
         try:
             conn = Database.get_connection()
             cursor = conn.cursor()
+
             cursor.execute("""
                 CREATE TABLE IF NOT EXISTS personajes (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -37,10 +38,9 @@ class Personaje:
                     relacion_director TEXT,
                     relacion_reva TEXT,
                     rol_tactico TEXT,
-                    ano_nacimiento INTEGER,
-                    mes_alta INTEGER,
-                    ano_alta INTEGER,
-                    estado_psicologico TEXT DEFAULT 'Estable',
+                    ano_nacimiento INTEGER DEFAULT 2000,
+                    semana_alta INTEGER,
+                    secuela_psicologica TEXT DEFAULT 'Estable',
                     estado TEXT DEFAULT 'Disponible'
                 )
             """)
@@ -48,29 +48,27 @@ class Personaje:
             cursor.execute("""
                 CREATE TABLE IF NOT EXISTS configuracion (
                     clave TEXT PRIMARY KEY,
-                    valor INTEGER
+                    valor TEXT
                 )
             """)
-            cursor.execute("INSERT OR IGNORE INTO configuracion (clave, valor) VALUES ('ano_actual', 2040)")
-            cursor.execute("INSERT OR IGNORE INTO configuracion (clave, valor) VALUES ('mes_actual', 1)")
+            cursor.execute("INSERT OR IGNORE INTO configuracion (clave, valor) VALUES ('ano_actual', '2026')")
+            cursor.execute("INSERT OR IGNORE INTO configuracion (clave, valor) VALUES ('semana_global', '1')")
 
             cursor.execute("PRAGMA table_info(personajes)")
             columnas = [fila[1] for fila in cursor.fetchall()]
 
-            if 'mes_alta' not in columnas:
-                cursor.execute("ALTER TABLE personajes ADD COLUMN mes_alta INTEGER")
-            if 'ano_alta' not in columnas:
-                cursor.execute("ALTER TABLE personajes ADD COLUMN ano_alta INTEGER")
-            if 'estado_psicologico' not in columnas:
-                cursor.execute("ALTER TABLE personajes ADD COLUMN estado_psicologico TEXT DEFAULT 'Estable'")
-            if 'fecha_alta' not in columnas:
-                cursor.execute("ALTER TABLE personajes ADD COLUMN fecha_alta TEXT")
+            if 'semana_alta' not in columnas:
+                cursor.execute("ALTER TABLE personajes ADD COLUMN semana_alta INTEGER")
+            if 'secuela_psicologica' not in columnas:
+                cursor.execute("ALTER TABLE personajes ADD COLUMN secuela_psicologica TEXT DEFAULT 'Estable'")
+            if 'ano_nacimiento' not in columnas:
+                cursor.execute("ALTER TABLE personajes ADD COLUMN ano_nacimiento INTEGER DEFAULT 2000")
             if 'estado' not in columnas:
                 cursor.execute("ALTER TABLE personajes ADD COLUMN estado TEXT DEFAULT 'Disponible'")
 
             conn.commit()
         except sqlite3.Error as e:
-            print(f"Error crítico al crear la tabla personajes: {e}")
+            print(f"Error crítico al crear las tablas: {e}")
         finally:
             if conn:
                 conn.close()
@@ -257,14 +255,14 @@ class Personaje:
                     pais_origen, idioma, descripcion_breve, rasgos_personalidad,
                     historia_resumida, pasado_urente, perfil_resiliencia,
                     intervencion_tecnologica, relacion_director, relacion_reva,
-                    rol_tactico, ano_nacimiento, mes_alta, ano_alta, estado_psicologico, estado
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    rol_tactico, ano_nacimiento, semana_alta, secuela_psicologica, estado
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """, datos)
             conn.commit()
             return True
         except sqlite3.Error as e:
             if conn:
-                conn.rollback() # Deshace cualquier cambio a medias si hay error
+                conn.rollback()
             print(f"Error al crear el personaje: {e}")
             return False
         finally:
@@ -282,7 +280,7 @@ class Personaje:
                     pais_origen = ?, idioma = ?, descripcion_breve = ?, rasgos_personalidad = ?,
                     historia_resumida = ?, pasado_urente = ?, perfil_resiliencia = ?,
                     intervencion_tecnologica = ?, relacion_director = ?, relacion_reva = ?,
-                    rol_tactico = ?, ano_nacimiento = ?, mes_alta = ?, ano_alta = ?, estado_psicologico = ?, estado = ?
+                    rol_tactico = ?, ano_nacimiento = ?, semana_alta = ?, secuela_psicologica = ?, estado = ?
                 WHERE id = ?
             """, datos + (personaje_id,))
             conn.commit()

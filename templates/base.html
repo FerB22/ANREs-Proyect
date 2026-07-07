@@ -17,15 +17,100 @@
                 <a href="{{ url_for('listar_personajes') }}">Personajes</a>
                 <a href="{{ url_for('crear_personaje') }}">Nuevo personaje</a>
                 <a href="{{ url_for('generar_equipo') }}" class="btn-secondary">Generar Equipo</a>
-
-                <form action="{{ url_for('avanzar_tiempo_universo') }}" method="POST" style="display: inline-block; margin: 0;">
-                    <button type="submit" class="btn-primary" style="cursor: pointer; display: flex; align-items: center; gap: 5px;">
-                        ⏳ Avanzar 1 Mes ({{ mes_texto_actual }} {{ ano_actual }})
-                    </button>
-                </form>
             </nav>
         </div>
     </header>
+
+    <style>
+        .time-panel {
+            background: linear-gradient(135deg, #111418 0%, #1a1e24 100%);
+            color: #e0e6ed;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #00a8ff;
+            box-shadow: 0 4px 12px rgba(0, 168, 255, 0.15);
+            margin-bottom: 20px;
+        }
+        .time-panel-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.05rem;
+        }
+        .time-badge {
+            background: rgba(0, 168, 255, 0.1);
+            border: 1px solid rgba(0, 168, 255, 0.3);
+            padding: 4px 10px;
+            border-radius: 4px;
+            color: #00a8ff;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        .time-panel-form {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin: 0;
+        }
+        .time-panel-form label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #8b9bb4;
+            margin: 0;
+        }
+        .time-select {
+            padding: 6px 12px;
+            background: #0f1215;
+            color: #fff;
+            border: 1px solid #3a4454;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .time-select:focus {
+            border-color: #00a8ff;
+        }
+        .btn-jump {
+            background: #00a8ff;
+            color: #000;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 8px rgba(0, 168, 255, 0.4);
+        }
+        .btn-jump:hover {
+            background: #33baff;
+            box-shadow: 0 0 12px rgba(0, 168, 255, 0.6);
+            transform: translateY(-1px);
+        }
+    </style>
+
+    <div class="time-panel">
+        <div class="time-panel-info">
+            <strong><span style="font-size: 1.2em;">🌐</span> RED A.N.R.E.</strong>
+            <span class="time-badge">AÑO: {{ ano_universo }}</span>
+            <span class="time-badge">SEMANA: {{ semana_universo }}</span>
+        </div>
+        <form action="{{ url_for('avanzar_tiempo') }}" method="POST" class="time-panel-form">
+            <label for="semanas">Salto Temporal:</label>
+            <select name="semanas" id="semanas" class="time-select">
+                <option value="1" {% if ultimo_salto == 1 %}selected{% endif %}>1 Semana</option>
+                <option value="2" {% if ultimo_salto == 2 %}selected{% endif %}>2 Semanas</option>
+                <option value="4" {% if ultimo_salto == 4 %}selected{% endif %}>4 Semanas (1 Mes)</option>
+                <option value="12" {% if ultimo_salto == 12 %}selected{% endif %}>12 Semanas (3 Meses)</option>
+            </select>
+            <button type="submit" class="btn-jump">Ejecutar Salto</button>
+        </form>
+    </div>
 
     <main class="main-container">
         {% with messages = get_flashed_messages(with_categories=true) %}

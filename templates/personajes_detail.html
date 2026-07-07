@@ -18,23 +18,22 @@
 
     <div class="detail-grid">
         <section>
-            <h2>Identidad</h2>
+            <h2>Identidad de la Agencia</h2>
             <p><strong>Nombre civil:</strong> {{ personaje['nombre_civil'] or 'Clasificado' }}</p>
-            
-            <p><strong>Edad:</strong> 
+            <p><strong>Edad Operativa:</strong>
                 {% if personaje['ano_nacimiento'] %}
-                    {{ ano_actual - personaje['ano_nacimiento'] }} años (Nacido en {{ personaje['ano_nacimiento'] }})
+                    {{ ano_universo - personaje['ano_nacimiento'] }} años <span style="opacity: 0.7;">(Nacido en {{ personaje['ano_nacimiento'] }})</span>
                 {% else %}
                     Desconocida
                 {% endif %}
             </p>
-            
             <p><strong>País de origen:</strong> {{ personaje['pais_origen'] or 'No registrado' }}</p>
             <p><strong>Idioma:</strong> {{ personaje['idioma'] or 'No registrado' }}</p>
-            
-            <p><strong>Estado:</strong> {{ personaje['estado'] }}
-                {% if personaje['estado'] == 'En Recuperación' and personaje['fecha_alta'] %}
-                    <br><em>(Alta prevista para: {{ personaje['fecha_alta'] }})</em>
+            <p><strong>Condición Mental:</strong> <span style="color: #ffc107; font-weight: bold;">{{ personaje['secuela_psicologica'] or 'Estable' }}</span></p>
+            <p><strong>Estado:</strong>
+                <span class="badge">{{ personaje['estado'] }}</span>
+                {% if personaje['estado'] == 'En Recuperación' and personaje['semana_alta'] %}
+                    <br><em style="color: #dc3545;">(Baja médica hasta la semana global: {{ personaje['semana_alta'] }})</em>
                 {% endif %}
             </p>
         </section>
