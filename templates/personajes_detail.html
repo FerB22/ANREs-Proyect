@@ -1,80 +1,139 @@
 {% extends "base.html" %}
 
-{% block title %}Detalle del personaje{% endblock %}
+{% block title %}Expediente - {{ personaje['nombre_clave'] }}{% endblock %}
 
 {% block content %}
-<div class="detail-container">
-    <div class="detail-header">
-        <h1>{{ personaje['nombre_clave'] }}</h1>
-        <p class="subtitle">
-            {{ personaje['alias_operativo'] or 'Sin alias' }} | {{ personaje['ocupacion'] }}
-        </p>
+<div class="detail-actions" style="margin-bottom: 20px; display: flex; justify-content: flex-end; gap: 15px;">
+    <a href="{{ url_for('editar_personaje', personaje_id=personaje['id']) }}" class="btn-primary">Editar Ficha</a>
+    <a href="{{ url_for('listar_personajes') }}" class="btn-secondary">Volver al Archivo</a>
+</div>
+
+<div class="dossier-wrapper">
+    <!-- HOJA IZQUIERDA -->
+    <div class="dossier-left-page typewriter-text">
+        <div class="stamp-ultrasecreto">ULTRASECRETO</div>
+        <div class="stamp-circular"><span>APROBADO<br>COMANDO<br>{{ "%04d" % personaje['id'] }}</span></div>
+        
+        <div class="dossier-header" style="border-bottom: 2px solid #222; margin-bottom: 20px; padding-top: 30px;">
+            <h1 style="font-weight: bold; letter-spacing: 1px; font-size: 2rem;">{{ personaje['nombre_clave'] }}</h1>
+            <p><strong>CÓDIGO DE ARCHIVO:</strong> ANRE-{{ "%04d" % personaje['id'] }}</p>
+        </div>
+
+        <div class="dossier-section">
+            <h2 style="font-family: Arial, sans-serif; font-size: 0.9rem; color: #444;">1. DATOS PERSONALES IDENTIFICATIVOS</h2>
+            <div class="dossier-photo-box">
+                <img src="{{ personaje['foto_url'] or url_for('static', filename='img/sin_foto.png') }}" alt="Foto del sujeto">
+                <span class="photo-caption">FOTO DE ARCHIVO — ANRE-{{ "%04d" % personaje['id'] }}</span>
+            </div>
+            <div class="official-form-grid">
+                <div class="form-cell">
+                    <label>Nombre Civil</label>
+                    <span>{{ personaje['nombre_civil'] or '[NO REGISTRADO]' }}</span>
+                </div>
+                <div class="form-cell">
+                    <label>Alias Operativo</label>
+                    <span>{{ personaje['alias_operativo'] or '[N/A]' }}</span>
+                </div>
+                <div class="form-cell">
+                    <label>País de Origen</label>
+                    <span>{{ personaje['pais_origen'] or '[DESCONOCIDO]' }}</span>
+                </div>
+                <div class="form-cell">
+                    <label>Ocupación Frente</label>
+                    <span>{{ personaje['ocupacion'] }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="handwritten-note">
+            ¡Verificar perfil psicológico tras la última misión!
+        </div>
+
+        <div class="dossier-section">
+            <h2 style="font-family: Arial, sans-serif; font-size: 0.9rem; color: #444;">2. DESCRIPCIÓN FÍSICA Y OPERATIVA</h2>
+            <p>{{ personaje['descripcion_breve'] or '[SIN DATOS REGISTRADOS]' }}</p>
+        </div>
+
+        <div class="dossier-section">
+            <h2 style="font-family: Arial, sans-serif; font-size: 0.9rem; color: #444;">3. PERFIL Y ANTECEDENTES TÁCTICOS</h2>
+            <p><strong>Rasgos Clínicos:</strong> {{ personaje['rasgos_personalidad'] or '[SIN DATOS]' }}</p>
+            <p><strong>Pasado Urente (Extracto):</strong> <br>
+                <span class="redacted">El sujeto ocultó</span> 
+                {{ personaje['pasado_urente'] or '[NO DOCUMENTADO]' }}
+                <span class="redacted">del Comando Central.</span>
+            </p>
+        </div>
+
+        <div class="stamp-black" style="bottom: 80px; left: 40px; right: auto; transform: rotate(-10deg);">REVISADO<br>CONFIDENCIAL</div>
+        
+        <div class="page-footer-controls" style="justify-content: flex-start;">
+            <span class="page-indicator">PÁG 1 / 2</span>
+        </div>
+        
+        <div class="dossier-footer">
+            DOCUMENTO PROPIEDAD INTELECTUAL DE A.R.A.R. - CLASIFICACIÓN MUDCIL - PROHIBIDA SU REPRODUCCIÓN O DISTRIBUCIÓN
+        </div>
     </div>
 
-    <div class="detail-actions">
-        <a href="{{ url_for('editar_personaje', personaje_id=personaje['id']) }}" class="btn-primary">Editar</a>
-        <a href="{{ url_for('listar_personajes') }}" class="btn-secondary">Volver</a>
-    </div>
+    <!-- HOJA DERECHA -->
+    <div class="dossier-right-page typewriter-text">
+        <div class="folder-tab">DIV: {{ personaje['division']|upper }}</div>
+        
+        <div class="stamp-ultrasecreto" style="top: 10px; left: 10px; transform: rotate(-3deg);">ULTRASECRETO</div>
+        
+        <div class="dossier-header" style="border-bottom: 2px solid #222; margin-bottom: 20px; padding-top: 30px;">
+            <h2 style="font-family: Arial, sans-serif; font-size: 1.1rem; color: #333; margin: 0; letter-spacing: 1px;">HOJA DE CONTINUACIÓN - REPORTE DETALLADO</h2>
+            <p style="font-size: 0.9rem; margin-top: 5px;"><strong>{{ personaje['nombre_clave']|upper }}</strong> | ANRE-{{ "%04d" % personaje['id'] }}</p>
+        </div>
 
-    <div class="detail-grid">
-        <section>
-            <h2>Identidad de la Agencia</h2>
-            <p><strong>Nombre civil:</strong> {{ personaje['nombre_civil'] or 'Clasificado' }}</p>
-            <p><strong>Edad Operativa:</strong>
-                {% if personaje['ano_nacimiento'] %}
-                    {{ ano_universo - personaje['ano_nacimiento'] }} años <span style="opacity: 0.7;">(Nacido en {{ personaje['ano_nacimiento'] }})</span>
-                {% else %}
-                    Desconocida
-                {% endif %}
+        <div class="dossier-section">
+            <h2 style="font-family: Arial, sans-serif; font-size: 0.9rem; color: #444;">4. HISTORIAL RESUMIDO</h2>
+            <p>{{ personaje['historia_resumida'] or '[HISTORIAL CLASIFICADO]' }}</p>
+        </div>
+
+        <div class="dossier-section">
+            <h2 style="font-family: Arial, sans-serif; font-size: 0.9rem; color: #444;">5. EVALUACIÓN Y CONTACTOS CLAVE</h2>
+            <p><strong>Intervención Tec.:</strong> {{ personaje['intervencion_tecnologica'] or '[NINGUNA]' }}</p>
+            <p><strong>Vínculo El Director:</strong> {{ personaje['relacion_director'] or '[NO ESPECIFICADA]' }}</p>
+            <p><strong>Vínculo Reva:</strong> {{ personaje['relacion_reva'] or '[NO ESPECIFICADA]' }}</p>
+        </div>
+
+        <div class="dossier-section">
+            <h2 style="font-family: Arial, sans-serif; font-size: 0.9rem; color: #444;">6. PERFIL DE RESILIENCIA Y ESTADO</h2>
+            <p>{{ personaje['perfil_resiliencia'] or '[EVALUACIÓN PENDIENTE]' }}</p>
+            <p style="margin-top: 10px;"><strong>Secuela Psicológica Actual:</strong> 
+                <span style="border-bottom: 1px dashed #0a0a0a;">{{ personaje['secuela_psicologica'] or 'Estable' }}</span>
             </p>
-            <p><strong>País de origen:</strong> {{ personaje['pais_origen'] or 'No registrado' }}</p>
-            <p><strong>Idioma:</strong> {{ personaje['idioma'] or 'No registrado' }}</p>
-            <p><strong>Condición Mental:</strong> <span style="color: #ffc107; font-weight: bold;">{{ personaje['secuela_psicologica'] or 'Estable' }}</span></p>
-            <p><strong>Estado:</strong>
-                <span class="badge">{{ personaje['estado'] }}</span>
-                {% if personaje['estado'] == 'En Recuperación' and personaje['semana_alta'] %}
-                    <br><em style="color: #dc3545;">(Baja médica hasta la semana global: {{ personaje['semana_alta'] }})</em>
-                {% endif %}
-            </p>
-        </section>
+        </div>
 
-        <section>
-            <h2>Perfil operativo</h2>
-            <p><strong>División:</strong> {{ personaje['division'] }}</p>
-            <p><strong>Rol táctico:</strong> {{ personaje['rol_tactico'] or 'No definido' }}</p>
-            <p><strong>Relación con El Director:</strong> {{ personaje['relacion_director'] or 'No registrada' }}</p>
-            <p><strong>Relación con Reva:</strong> {{ personaje['relacion_reva'] or 'No registrada' }}</p>
-        </section>
+        <div class="dossier-section">
+            <h2 style="font-family: Arial, sans-serif; font-size: 0.9rem; color: #444;">7. ROL TÁCTICO ESPECIALIZADO</h2>
+            <p>{{ personaje['rol_tactico'] or '[NO DEFINIDO]' }}</p>
+        </div>
+        
+        <div class="dossier-section">
+            <h2 style="font-family: Arial, sans-serif; font-size: 0.9rem; color: #444;">8. IDENTIDAD EXTENDIDA</h2>
+            <div style="display: flex; gap: 40px; margin-top: 10px;">
+                <p><strong>Edad Operativa:</strong> 
+                    {% if personaje['ano_nacimiento'] %}
+                        {{ ano_universo - personaje['ano_nacimiento'] }} años <span style="font-size: 0.85em;">(Nac: {{ personaje['ano_nacimiento'] }})</span>
+                    {% else %}
+                        <span class="redacted">[CENSURADO]</span>
+                    {% endif %}
+                </p>
+                <p><strong>Idioma Principal:</strong> <br>{{ personaje['idioma'] or '[NO REGISTRADO]' }}</p>
+            </div>
+        </div>
 
-        <section class="full-width">
-            <h2>Descripción breve</h2>
-            <p>{{ personaje['descripcion_breve'] or 'Sin descripción.' }}</p>
-        </section>
+        <div class="stamp-black" style="bottom: 100px; right: 40px; transform: rotate(15deg);">REVISADO<br>CONFIDENCIAL</div>
 
-        <section class="full-width">
-            <h2>Rasgos de personalidad</h2>
-            <p>{{ personaje['rasgos_personalidad'] or 'Sin rasgos registrados.' }}</p>
-        </section>
+        <div class="page-footer-controls" style="justify-content: flex-end; margin-top: auto;">
+            <span class="page-indicator">PÁG 2 / 2</span>
+        </div>
 
-        <section class="full-width">
-            <h2>Historia resumida</h2>
-            <p>{{ personaje['historia_resumida'] or 'Sin historia registrada.' }}</p>
-        </section>
-
-        <section class="full-width">
-            <h2>Pasado urente</h2>
-            <p>{{ personaje['pasado_urente'] or 'No documentado.' }}</p>
-        </section>
-
-        <section class="full-width">
-            <h2>Perfil de resiliencia</h2>
-            <p>{{ personaje['perfil_resiliencia'] or 'No documentado.' }}</p>
-        </section>
-
-        <section class="full-width">
-            <h2>Intervención tecnológica</h2>
-            <p>{{ personaje['intervencion_tecnologica'] or 'Sin intervención registrada.' }}</p>
-        </section>
+        <div class="dossier-footer">
+            DOCUMENTO PROPIEDAD INTELECTUAL DE A.R.A.R. - CLASIFICACIÓN MUDCIL - PROHIBIDA SU REPRODUCCIÓN O DISTRIBUCIÓN
+        </div>
     </div>
 </div>
 {% endblock %}

@@ -40,7 +40,7 @@ a:hover {
     box-shadow: 0 2px 10px var(--shadow);
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 1000; /* <-- Aumentado para que nada en la página lo tape jamás */
 }
 
 .header-content {
@@ -429,7 +429,7 @@ textarea {
     width: 100%;
     padding: 10px 12px;
     background-color: #111827; /* tono oscuro como tu diseño */
-    color: #f9fafb;
+    color: #111 !important;
     border: 1px solid #374151;
     border-radius: 6px;
     display: flex;
@@ -495,7 +495,7 @@ textarea {
 .equipo-container h2 {
     font-size: 2.2rem;
     margin-bottom: 0.5rem;
-    color: #ffffff;
+    color: #111 !important;
 }
 
 .subtitle {
@@ -533,7 +533,7 @@ textarea {
 .card-header h3 {
     margin: 0;
     font-size: 1.4rem;
-    color: #ffffff;
+    color: #111 !important;
     border-bottom: 1px solid #333;
     padding-bottom: 0.8rem;
     margin-bottom: 0.8rem;
@@ -553,7 +553,7 @@ textarea {
 .btn-generar {
     display: inline-block;
     background-color: #2a2a2a;
-    color: #ffffff;
+    color: #111 !important;
     text-decoration: none;
     padding: 12px 24px;
     border-radius: 6px;
@@ -566,4 +566,348 @@ textarea {
 .btn-generar:hover {
     background-color: #3a3a3a;
     border-color: #666;
+}
+
+/* =========================================
+   DISEÑO DE EXPEDIENTE - CARPETA DE CUERO
+   ========================================= */
+.dossier-wrapper {
+    position: relative;
+    max-width: 1200px;
+    margin: 80px auto 40px auto;
+    display: flex;
+    gap: 20px;
+    background-color: #3b2a1a;
+    background-image: 
+        radial-gradient(circle at center, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0.4) 100%);
+    padding: 20px 25px;
+    border-radius: 12px;
+    box-shadow: 
+        15px 25px 40px rgba(0, 0, 0, 0.8),
+        inset 0 0 40px rgba(0, 0, 0, 0.9);
+    font-family: 'Courier New', Courier, monospace;
+    min-height: 700px;
+}
+
+/* Base compartida para ambas hojas de papel */
+.dossier-left-page, .dossier-right-page {
+    flex: 1;
+    max-width: 50%;
+    background-color: #d8cba8;
+    background-image: 
+        radial-gradient(circle at 85% 15%, rgba(139, 69, 19, 0.15) 0%, transparent 20%),
+        radial-gradient(circle at 20% 90%, rgba(0, 0, 0, 0.1) 0%, transparent 25%),
+        url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.06"/></svg>');
+    padding: 40px 30px;
+    position: relative;
+    border-radius: 4px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    color: #111 !important;
+    z-index: 2;
+}
+
+/* Pestaña de la carpeta (ajustada para que asome por la derecha) */
+.folder-tab {
+    position: absolute;
+    right: -60px;
+    top: 150px;
+    background-color: #d8cba8;
+    padding: 10px 20px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    transform: rotate(90deg);
+    transform-origin: bottom left;
+    border: 1px solid rgba(0,0,0,0.2);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 5px -5px 10px rgba(0,0,0,0.3);
+    z-index: 0;
+}
+
+/* Anotación Manuscrita ajustada */
+.handwritten-note {
+    position: absolute;
+    right: 20px;
+    top: 360px;
+    font-family: 'Brush Script MT', 'Comic Sans MS', cursive;
+    color: #0022aa;
+    font-size: 1.4rem;
+    transform: rotate(-10deg);
+    opacity: 0.85;
+    max-width: 180px;
+    line-height: 1.1;
+    z-index: 10;
+}
+
+/* Asegurar que las secciones no tengan scroll ni colapsen */
+.dossier-section {
+    margin-bottom: 20px;
+}
+
+/* Marca de agua de fondo */
+.watermark-anre {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-35deg);
+    font-size: 12rem;
+    font-weight: 900;
+    color: #000;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 1;
+    white-space: nowrap;
+    letter-spacing: -5px;
+}
+
+/* Efecto de tinta de máquina de escribir imperfecta */
+.typewriter-text {
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: #111 !important;
+  text-shadow: none;
+  mix-blend-mode: normal;
+}
+
+/* Elementos físicos: Grapa metálica */
+.staple {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    width: 35px;
+    height: 6px;
+    background: linear-gradient(to bottom, #777 0%, #ccc 40%, #fff 50%, #999 60%, #444 100%);
+    border-radius: 2px;
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.6), inset 0 0 2px rgba(0,0,0,0.8);
+    transform: rotate(-15deg);
+    z-index: 20;
+}
+
+/* Sellos Oficiales */
+.dossier-wrapper .stamp-ultrasecreto {
+    position: absolute !important;
+    top: -20px !important;
+    left: 50px !important;
+    font-size: 4.5rem !important;
+    font-weight: 900 !important;
+    color: #a00 !important;
+    border: 6px solid #a00 !important;
+    padding: 5px 20px !important;
+    transform: rotate(-8deg) !important;
+    z-index: 10 !important;
+    opacity: 0.8 !important;
+    font-family: Impact, sans-serif !important;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+
+.dossier-right-page .stamp-ultrasecreto,
+.dossier-inner-page .stamp-ultrasecreto {
+  display: none !important;
+}
+
+.stamp-black {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #222;
+    border: 4px dashed #222;
+    padding: 10px;
+    transform: rotate(15deg);
+    opacity: 0.7;
+    z-index: 10;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+}
+
+.stamp-circular {
+    position: absolute;
+    top: 60px;
+    right: 60px;
+    width: 110px;
+    height: 110px;
+    border: 4px solid #004d00;
+    border-radius: 50%;
+    color: #004d00;
+    font-weight: bold;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transform: rotate(-25deg);
+    opacity: 0.6;
+    mix-blend-mode: multiply;
+}
+
+/* Código de Barras Simulado */
+.barcode-sim {
+    height: 40px;
+    width: 100%;
+    margin: 15px 0;
+    background: repeating-linear-gradient(
+        90deg,
+        #111,
+        #111 3px,
+        transparent 3px,
+        transparent 5px,
+        #111 5px,
+        #111 6px,
+        transparent 6px,
+        transparent 10px
+    );
+    opacity: 0.85;
+}
+
+/* Tabla Oficial Impresa para Datos Personales */
+.official-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background-color: #222;
+    border: 2px solid #222;
+    margin-bottom: 25px;
+}
+
+.form-cell {
+    background-color: transparent;
+    padding: 8px 12px;
+    background-color: rgba(255,255,255,0.15);
+}
+
+.form-cell label {
+    display: block;
+    font-size: 0.75rem;
+    font-family: Arial, sans-serif;
+    text-transform: uppercase;
+    color: #444;
+    margin-bottom: 3px;
+    font-weight: bold;
+}
+
+.form-cell span {
+    font-size: 1.1rem;
+    color: #111;
+}
+
+/* Redaction (Censura) */
+.redacted {
+    background-color: #111;
+    color: #111;
+    display: inline-block;
+    padding: 0 4px;
+    margin: 2px 0;
+    transform: skewX(-1deg);
+    box-shadow: inset 0 0 3px rgba(0,0,0,1);
+    user-select: none;
+}
+
+.dossier-footer {
+    margin-top: 40px;
+    border-top: 1px solid #555;
+    padding-top: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 0.7rem;
+    text-align: center;
+    font-weight: bold;
+    color: #444;
+    letter-spacing: 1px;
+}
+
+/* Huella digital SVG */
+.fingerprint-icon {
+    width: 40px;
+    height: 50px;
+    opacity: 0.6;
+    margin-top: 15px;
+    mix-blend-mode: multiply;
+}
+
+/* =========================================
+   SISTEMA DE PÁGINAS INTERNAS (TAMAÑO UNIFORME)
+   ========================================= */
+.dossier-right-page {
+    display: flex;
+    flex-direction: column;
+}
+
+.dossier-inner-page {
+    display: none;
+    flex-direction: column;
+    flex-grow: 1;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.dossier-inner-page.active-page {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.page-footer-controls {
+    margin-top: auto;
+    border-top: 2px solid #222;
+    padding-top: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.btn-page-turn {
+    background: transparent;
+    border: 2px dashed #111;
+    color: #111;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 8px 16px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    box-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+}
+
+.btn-page-turn:hover {
+    background: #111;
+    color: #f6e9d7;
+    box-shadow: none;
+    transform: translate(2px, 2px);
+}
+
+.dossier-photo-box {
+  width: 140px;
+  margin: 0 0 20px auto;
+  border: 3px solid #222;
+  background: #fff;
+  padding: 6px;
+  box-shadow: 3px 3px 8px rgba(0,0,0,0.5);
+  transform: rotate(2deg);
+}
+
+.dossier-photo-box img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  filter: sepia(30%) contrast(1.05) grayscale(15%);
+  display: block;
+}
+
+.dossier-photo-box .photo-caption {
+  display: block;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.6rem;
+  text-align: center;
+  color: #333;
+  margin-top: 4px;
+  letter-spacing: 0.5px;
 }
